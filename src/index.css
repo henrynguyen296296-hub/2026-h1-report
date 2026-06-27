@@ -12,11 +12,31 @@
 }
 
 /* Base resets & customization */
-body {
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
   background-color: #071B2A;
   color: #ffffff;
   font-family: 'Inter', 'Be Vietnam Pro', sans-serif;
-  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar for slides */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 165, 76, 0.4);
 }
 
 /* Custom lenis smooth scroll behavior */

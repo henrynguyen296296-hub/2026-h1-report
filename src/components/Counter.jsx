@@ -1,16 +1,18 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// Register ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
-
-export default function Counter({ target, duration = 1.5, suffix = "" }) {
+export default function Counter({ target, duration = 1.5, suffix = "", isActive = false }) {
   const elementRef = useRef(null);
 
   useEffect(() => {
     const el = elementRef.current;
     if (!el) return;
+
+    // Reset to 0 when slide is not active
+    if (!isActive) {
+      el.textContent = "0" + suffix;
+      return;
+    }
 
     const obj = { val: 0 };
     
@@ -18,11 +20,6 @@ export default function Counter({ target, duration = 1.5, suffix = "" }) {
       val: target,
       duration: duration,
       ease: 'power2.out',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 90%', // Triggers slightly before element enters center viewport
-        toggleActions: 'play none none none',
-      },
       onUpdate: () => {
         if (el) {
           el.textContent = Math.ceil(obj.val) + suffix;
@@ -32,11 +29,8 @@ export default function Counter({ target, duration = 1.5, suffix = "" }) {
 
     return () => {
       anim.kill();
-      if (anim.scrollTrigger) {
-        anim.scrollTrigger.kill();
-      }
     };
-  }, [target, duration, suffix]);
+  }, [target, duration, suffix, isActive]);
 
   return (
     <span ref={elementRef} className="tabular-nums font-bold text-primary font-sans">
